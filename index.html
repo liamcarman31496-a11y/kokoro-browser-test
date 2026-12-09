@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kokoro Mandarin Test</title>
+    <style>*{box-sizing:border-box}body{color:#203b32;background:#f4f3ed;max-width:650px;margin:40px auto;padding:20px;font-family:system-ui,sans-serif}section{background:#fff;border-radius:14px;margin-bottom:16px;padding:20px}h1{margin-bottom:4px}label{margin:14px 0 6px;font-weight:600;display:block}textarea,select,button,input{font:inherit;border:1px solid #ccd5cf;border-radius:8px;width:100%;padding:12px}textarea{min-height:110px;font-size:22px}button{color:#fff;cursor:pointer;background:#245c49;border:none;margin-top:12px}button:disabled{opacity:.45}audio{width:100%;margin-top:16px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.6}</style>
+  <script type="module" crossorigin src="./assets/index-FPF1Mdfu.js"></script>
+</head>
+<body>
+    <h1>Kokoro Mandarin</h1>
+    <p>Local neural TTS · Voice zm_064</p>
+
+    <section>
+        <label for="backend">Inference backend</label>
+        <select id="backend">
+            <option value="webgpu">WebGPU</option>
+            <option value="wasm">WebAssembly</option>
+        </select>
+
+        <label for="dtype">Model precision</label>
+        <select id="dtype">
+            <option value="fp16">FP16</option>
+            <option value="fp32">FP32</option>
+            <option value="q4f16">Q4F16</option>
+        </select>
+
+        <button id="initialize">Load model</button>
+        <p id="status">Model not loaded</p>
+    </section>
+
+    <section>
+        <label for="text">Mandarin text</label>
+        <textarea id="text" lang="zh-CN">你好，我是一名博士生。我喜欢喝茶，也喜欢学习中文。</textarea>
+
+        <label for="speed">
+            Speaking speed: <span id="speedValue">1.00</span>
+        </label>
+        <input id="speed" type="range"
+               min="0.5" max="1.5" step="0.05" value="1">
+
+        <button id="generate" disabled>Generate speech</button>
+        <audio id="audio" controls></audio>
+    </section>
+
+    <section>
+        <h3>Diagnostics</h3>
+        <pre id="log"></pre>
+    </section>
+
+</body>
+</html>
